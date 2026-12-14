@@ -1,8 +1,8 @@
-export default function Cancion({ cancion }) {
+export default function Cancion({ cancion, marcada = false }) {
   return (
-    <div className="casilla">
-      <strong>{cancion.title}</strong>
-      <small>{cancion.artist}</small>
-    </div>
+    <article className={`cancion${marcada ? ' cancion-marcada' : ''}`}>
+      <h2 className="cancion-titulo">{cancion.title}</h2>
+      <p className="cancion-artista">{cancion.artist}</p>
+    </article>
   );
 }

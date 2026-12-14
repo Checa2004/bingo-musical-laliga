@@ -19,7 +19,7 @@ function pedir_catalogo_supabase(): array
     $curl = curl_init("$url/rest/v1/canciones?$consulta");
     curl_setopt_array($curl, [
         CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_TIMEOUT        => 8,
+        CURLOPT_TIMEOUT        => 20,
         CURLOPT_HTTPHEADER     => [
             'apikey: ' . $clave,
             'Accept: application/json',

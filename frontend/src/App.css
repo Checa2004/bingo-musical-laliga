@@ -1,13 +1,283 @@
-body { margin: 0; font-family: system-ui, sans-serif; background: #f4f5f9; }
-.contenedor { max-width: 960px; margin: 0 auto; padding: 1.25rem; }
-.tarjeta { background: #fff; border-radius: 14px; padding: 1.25rem; }
-.carton { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; }
-.casilla {
+:root {
+  --bg-top: #eef4ff;
+  --bg-bottom: #f3f7f4;
+  --surface: #ffffff;
+  --surface-soft: #f8fafc;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #dbe4f0;
+  --primary: #1d4ed8;
+  --primary-hover: #1e3a8a;
+  --accent-amber: #d97706;
+  --accent-amber-bg: #fef3c7;
+  --accent-amber-border: #f59e0b;
+  --success-bg: #dcfce7;
+  --success-border: #16a34a;
+  --success-text: #14532d;
+  --error-bg: #fef2f2;
+  --error-border: #dc2626;
+  --error-text: #991b1b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.contenedor {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+  font-size: 1.95rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #0f2966;
+  display: inline-block;
+  border-bottom: 4px solid #22c55e;
+  padding-bottom: 0.2rem;
+}
+
+.tarjeta {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--primary);
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.06);
   display: flex;
   flex-direction: column;
-  padding: .9rem;
-  background: #fff;
-  border-radius: 12px;
+  gap: 0.9rem;
 }
-.chip { display: inline-flex; gap: .35rem; margin-right: .75rem; }
-.error { color: #b42318; }
+
+.tarjeta label {
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.tarjeta select {
+  margin-left: 0.5rem;
+  padding: 0.42rem 0.7rem;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+
+.tarjeta fieldset {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  margin: 0;
+  background: #fafcff;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+
+.tarjeta legend {
+  padding: 0 0.45rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  color: #1e3a8a;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.chip:hover {
+  background: #e0e7ff;
+  border-color: #a5b4fc;
+}
+
+.tarjeta button[type='submit'] {
+  align-self: flex-start;
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.controles-partida {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.1rem;
+}
+
+button {
+  padding: 0.56rem 1.05rem;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.controles-partida button:nth-child(1) {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  color: #1e40af;
+}
+
+.controles-partida button:nth-child(1):hover:not(:disabled) {
+  background: #e0e7ff;
+}
+
+.controles-partida button:nth-child(2) {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.25);
+}
+
+.controles-partida button:nth-child(2):hover:not(:disabled) {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.controles-partida button:nth-child(3) {
+  background: var(--accent-amber-bg);
+  border-color: var(--accent-amber-border);
+  color: #92400e;
+}
+
+.controles-partida button:nth-child(3):hover:not(:disabled) {
+  background: #fde68a;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ultima-bola {
+  margin: 1rem 0 0;
+  padding: 0.72rem 1rem;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-left: 5px solid var(--primary);
+  border-radius: 10px;
+  color: #1e3a8a;
+  font-size: 0.96rem;
+}
+
+.estado-premio {
+  margin: 0.8rem 0 0;
+  padding: 0.75rem 1rem;
+  background: linear-gradient(90deg, #dcfce7 0%, #bbf7d0 100%);
+  border: 1px solid var(--success-border);
+  color: var(--success-text);
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.97rem;
+}
+
+.aviso.error {
+  margin: 0.85rem 0 0;
+  padding: 0.72rem 1rem;
+  background: var(--error-bg);
+  border: 1px solid var(--error-border);
+  color: var(--error-text);
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+
+.carton {
+  margin-top: 1.3rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.casilla-carton {
+  border-radius: 13px;
+  transition: transform 0.15s ease;
+}
+
+.casilla-carton.marcada {
+  transform: translateY(-2px);
+}
+
+.cancion {
+  height: 100%;
+  min-height: 94px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid #93c5fd;
+  border-radius: 13px;
+  padding: 0.95rem 1.05rem;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.28rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cancion-marcada {
+  background: linear-gradient(180deg, #ecfdf5 0%, var(--success-bg) 100%);
+  border-color: var(--success-border);
+  border-top: 4px solid #15803d;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.18);
+}
+
+.cancion-titulo {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.cancion-marcada .cancion-titulo {
+  color: #14532d;
+}
+
+.cancion-artista {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.cancion-marcada .cancion-artista {
+  color: #166534;
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .carton {
+    grid-template-columns: 1fr;
+  }
+}
